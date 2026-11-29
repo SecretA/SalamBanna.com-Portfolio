@@ -1,6 +1,14 @@
 (function() {
   "use strict";
 
+  const age = document.getElementById('profile-age');
+  if (age) {
+    const today = new Date();
+    const year = today.getFullYear();
+    const birthday = new Date(year, 0, 21);
+    age.textContent = year - 1994 - (today < birthday ? 1 : 0);
+  }
+
   window.addEventListener('load', () => {
     on_page_load()
   });
